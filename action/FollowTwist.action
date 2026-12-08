@@ -2,8 +2,8 @@
 
 ################## GOAL ####################
 string topic_name                           # Published topic that contains the twist
-float64 linear_tolerance 0.01               # Absolute permissable linear velocity error (m/s)
-float64 angular_tolerance 0.1               # Absolute permissable angular velocity error (rad/s)
+float64 linear_tolerance 0.01               # Absolute permissable linear velocity error [m/s]
+float64 angular_tolerance 0.1               # Absolute permissable angular velocity error [rad/s]
 float64 timeout 0.1                         # Time to wait (seconds) before stopping the robot
 ---
 ################ RESULT ####################
