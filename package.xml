@@ -3,8 +3,8 @@
 <package format="3">
 
   <name>serial_link_interfaces</name>
-  <version>0.0.0</version>
-  <description>Definitions for custom messages, services, and actions.</description>
+  <version>1.1.0</version>
+  <description>Definitions for custom messages, services, and actions for controlling serial link robots.</description>
   <maintainer email="jonathan.woolfrey@gmail.com">woolfrey</maintainer>
   <license>GPL-3.0-or-later</license>
 
