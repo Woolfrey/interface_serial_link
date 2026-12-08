@@ -1,15 +1,15 @@
 # Hold a given desired joint configuration indefinitely.
 
 ################## GOAL ####################
-float64[] configuration                     # The desired joint positions to maintain
-float64[] tolerances                        # Maximum permissable error for each joint
+string[] joint_names                        # Joints to control; server rejects unknown names or length mismatch
+float64[] configuration                     # Desired joint positions, ordered as joint_names [m] or [rad]
+float64[] tolerances                        # Maximum permissible error per joint, ordered as joint_names
 ---
 ################ RESULT ####################
 string[] joint_names                        # Unique identifier for each joint
-Statistics[] position_error                 # Difference between desired and actual position
+Statistics[] position_error                 # Desired - actual position, per joint
 string message                              # Human-readable
 ---
 ################ FEEDBACK ##################
 std_msgs/Header header                      # Time stamp of publication
-string[] joint_names                        # Unique identifier for each joint
-float64[] position_error                    # Difference between desired and actual position
+float64[] position_error                    # Desired - actual position, ordered as joint_names in goal
