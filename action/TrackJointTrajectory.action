@@ -1,16 +1,18 @@
 # Perform feedback control on a joint trajectory
 
 ################## GOAL ####################
+string[] joint_names                        # Unique identifier for each joint
 JointTrajectoryPoint[] points               # Support points that define the trajectory
-float64[] tolerances                        # Maximum permissable tracking error on the joints
+float64[] tolerances                        # Maximum permissible tracking error on the joints
 int32 polynomial_order 3                    # Degrees of freedom in the interpolating polynomial
 ---
 ################ RESULT ####################
 string[] joint_names                        # Unique identifier for each joint
 Statistics[] position_error                 # Difference between desired and actual position
 string message                              # Human-readable
+float64 progress                            # How much of the task was completed, value between 0 and 1
 ---
 ################ FEEDBACK ##################
 std_msgs/Header header                      # Time stamp of publication
-string[] joint_names                        # Unique identifier for each joint
 float64[] position_error                    # Difference between desired and actual position
+float64 progress                            # How much of the task is currently complete, value between 0 and 1

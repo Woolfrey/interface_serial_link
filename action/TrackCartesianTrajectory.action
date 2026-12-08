@@ -2,17 +2,19 @@
 
 ################## GOAL ####################
 CartesianTrajectoryPoint[] points           # Support points that define the trajectory
-float64 position_tolerance 0.05             # Absolute permissable position error (m)
-float64 orientation_tolerance 0.2           # Absolute permissable orientation error (rad)
+float64 position_tolerance 0.05             # Absolute permissible position error [m]
+float64 orientation_tolerance 0.2           # Absolute permissible orientation error [rad]
 ---
 ################ RESULT ####################
-Statistics position_error                   # Norm of difference between desired and actual (m)
-Statistics orientation_error                # Angle from the Lie algebra of quaternion (rad)
+Statistics position_error                   # Norm of difference between desired and actual [m]
+Statistics orientation_error                # Angle from the Lie algebra of quaternion [rad]
 string message                              # Human-readable
+float64 progress                            # How much of the task was completed, between 0 and 1
 geometry_msgs/Pose final_pose               # Final pose of the trajectory, for follow-up hold action
 ---
 ################ FEEDBACK ##################
 std_msgs/Header header                      # Contains time stamp
-float64 position_error                      # Norm of difference between desired and actual (m)
-float64 orientation_error                   # Angle from the Lie algebra of quaternion (rad)
+float64 position_error                      # Norm of difference between desired and actual [m]
+float64 orientation_error                   # Angle from the Lie algebra of quaternion [rad]
 float64 manipulability                      # Proximity to a singularity (0 = singular)
+float64 progress                            # How much of the task has been completed thus far, between 0 and 1
